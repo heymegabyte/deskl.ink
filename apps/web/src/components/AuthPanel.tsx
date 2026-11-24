@@ -1,6 +1,6 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { api } from '../lib/api.js';
-import { Input, Button } from './theme.tools/index.js';
+import { Button, Input } from '@theme-tools/ui/primitives';
 
 function GithubGlyph() {
   return (
@@ -126,7 +126,7 @@ export function AuthPanel() {
           autoComplete="email"
           placeholder="you@example.com"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
           className="rounded-lg px-4 py-3 text-sm"
         />
         <Button
