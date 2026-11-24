@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import { OverlayDialog, OverlayManager } from '@theme-tools/ui/platform-shell';
 import {
   DISTROS,
   DISTRO_IDS,
@@ -6,7 +7,6 @@ import {
   DESKTOP_SIZE_IDS,
   desktopTestIds,
 } from '@deskl/shared';
-import { useFocusTrap } from '../lib/useFocusTrap.js';
 import { readDefaults, writeDefaults, type ComputerDefaults } from '../lib/defaults.js';
 import { readReduceMotion, writeReduceMotion, applyReduceMotion } from '../lib/prefs.js';
 import { DistroLogo } from './DistroLogo.js';
@@ -29,8 +29,8 @@ import type { SessionState } from '../lib/api.js';
  * bar. Sections are added here when they become real.
  *
  * Modal conventions mirror {@link OsPicker} / the manager's DeleteDialog: `role="dialog"`
- * `aria-modal`, a dimmed click-away backdrop, Esc-to-close, {@link useFocusTrap} (focus in on open,
- * Tab contained, focus restored to the opener — the account-menu "Settings" item — on close), on-brand
+ * `aria-modal`, a dimmed click-away backdrop, Esc-to-close, and the canonical theme.tools overlay
+ * manager (focus in on open, Tab contained, focus restored to the opener on close), on-brand
  * near-black glass, centered + mobile-safe (scrolls within a capped max-height), and ZERO layout shift
  * (the overlay is `fixed inset-0`, out of document flow).
  */
@@ -57,18 +57,6 @@ export function SettingsModal({ user, onClose }: SettingsModalProps) {
   // Live mirror of the "Reduce motion" override — seeded from localStorage, written back + applied to
   // <html> on every toggle so motion changes immediately (no "Save"; the attribute is the effect).
   const [reduceMotion, setReduceMotion] = useState<boolean>(() => readReduceMotion());
-  const dialogRef = useRef<HTMLDivElement>(null);
-  useFocusTrap(dialogRef);
-
-  // Esc closes (matches OsPicker).
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
-
   /** Apply + persist a changed default (distro or size) atomically. */
   const choose = (patch: Partial<ComputerDefaults>) => {
     setDefaults((prev) => {
@@ -94,25 +82,20 @@ export function SettingsModal({ user, onClose }: SettingsModalProps) {
   const providerLabel = user?.provider ? (PROVIDER_LABELS[user.provider] ?? user.provider) : null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 grid place-items-center p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="settings-title"
-    >
-      {/* dim + blur the app behind (click-away closes) */}
-      <button
-        type="button"
-        aria-label="Close settings"
-        onClick={onClose}
-        className="absolute inset-0 cursor-default bg-[var(--color-black)]/70 backdrop-blur-sm"
-      />
-
-      <div
-        ref={dialogRef}
-        data-testid={desktopTestIds.settingsDialog}
+    <OverlayManager>
+      <OverlayDialog
+        id="deskl-settings"
+        open
+        title="Settings"
+        onClose={onClose}
+        hideTitle
+        ariaLabelledBy="settings-title"
+        backdropClassName="fixed inset-0 z-50 grid place-items-center bg-[var(--color-black)]/70 p-4 backdrop-blur-sm"
         className="ds-glass relative flex max-h-[calc(100dvh-2rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] shadow-[0_0_70px_rgba(0,229,255,0.12)] [animation:ds-pop_180ms_var(--ease-expressive)]"
-        style={{ animationName: 'ds-pop' }}
+        panelProps={{
+          'data-testid': desktopTestIds.settingsDialog,
+          style: { animationName: 'ds-pop' },
+        }}
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-[var(--color-border)] px-7 pb-5 pt-6">
@@ -323,7 +306,7 @@ export function SettingsModal({ user, onClose }: SettingsModalProps) {
             Done
           </button>
         </div>
-      </div>
-    </div>
+      </OverlayDialog>
+    </OverlayManager>
   );
 }
