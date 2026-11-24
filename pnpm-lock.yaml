@@ -5,7 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@theme-tools/shared-utils': file:vendor/theme-tools/theme-tools-shared-utils-1.0.16.tgz
+  '@theme-tools/shared-utils': file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz
 
 importers:
 
@@ -15,11 +15,11 @@ importers:
         specifier: ^9.17.0
         version: 9.39.5
       '@theme-tools/shared-utils':
-        specifier: file:vendor/theme-tools/theme-tools-shared-utils-1.0.16.tgz
-        version: file:vendor/theme-tools/theme-tools-shared-utils-1.0.16.tgz
+        specifier: file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz
+        version: file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz
       '@theme-tools/testing':
         specifier: file:vendor/theme-tools/theme-tools-testing-1.0.1-contracts.tgz
-        version: file:vendor/theme-tools/theme-tools-testing-1.0.1-contracts.tgz(@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.16.tgz)(@types/node@22.20.5)(typescript@5.7.3)
+        version: file:vendor/theme-tools/theme-tools-testing-1.0.1-contracts.tgz(@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz)(@types/node@22.20.5)(typescript@5.7.3)
       '@types/node':
         specifier: ^22.10.2
         version: 22.20.5
@@ -1151,9 +1151,9 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.16.tgz':
-    resolution: {integrity: sha512-I0ohGvTVhwO/M7VCGA+kGyEk4FWVJGA33mW8StJfGnBh3UPjEJ3cF6Y8h4zzp5gu0sbr3Nllmzz+IGPvD/9HmQ==, tarball: file:vendor/theme-tools/theme-tools-shared-utils-1.0.16.tgz}
-    version: 1.0.16
+  '@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz':
+    resolution: {integrity: sha512-StDY6IBL1Y8goR5KcwXwrazOQ3QlxnugAkURhGjyJvXA1mK249S+KQB01MkzLYNZnYyucvkgeHc9/WJytSk7Lw==, tarball: file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz}
+    version: 1.0.18
 
   '@theme-tools/testing@file:vendor/theme-tools/theme-tools-testing-1.0.1-contracts.tgz':
     resolution: {integrity: sha512-EyNUqGuWXk8Mt50jz+4bNcSQnv0qbbO9MuUMBC1GKo5HOztUAOwXXk2cb0t8pr12C6159EBY9mbN3xFb3QeghA==, tarball: file:vendor/theme-tools/theme-tools-testing-1.0.1-contracts.tgz}
@@ -2923,13 +2923,13 @@ snapshots:
       tailwindcss: 4.3.3
       vite: 6.4.3(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.32.0)
 
-  '@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.16.tgz':
+  '@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz':
     dependencies:
       zod: 4.6.7
 
-  '@theme-tools/testing@file:vendor/theme-tools/theme-tools-testing-1.0.1-contracts.tgz(@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.16.tgz)(@types/node@22.20.5)(typescript@5.7.3)':
+  '@theme-tools/testing@file:vendor/theme-tools/theme-tools-testing-1.0.1-contracts.tgz(@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz)(@types/node@22.20.5)(typescript@5.7.3)':
     dependencies:
-      '@theme-tools/shared-utils': file:vendor/theme-tools/theme-tools-shared-utils-1.0.16.tgz
+      '@theme-tools/shared-utils': file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz
       msw: 2.15.0(@types/node@22.20.5)(typescript@5.7.3)
       zod: 4.6.7
     transitivePeerDependencies:
