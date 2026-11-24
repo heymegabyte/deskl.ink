@@ -45,8 +45,8 @@ importers:
         specifier: ^1.5.0
         version: 1.5.0(@types/react@19.3.0)(react@19.3.0)
       '@theme-tools/ui':
-        specifier: file:../../vendor/theme-tools/theme-tools-ui-1.0.66.tgz
-        version: file:vendor/theme-tools/theme-tools-ui-1.0.66.tgz(@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@3.25.76)
+        specifier: file:../../vendor/theme-tools/theme-tools-ui-1.0.67.tgz
+        version: file:vendor/theme-tools/theme-tools-ui-1.0.67.tgz(@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@3.25.76)
       react:
         specifier: ^19.0.0
         version: 19.3.0
@@ -1164,9 +1164,9 @@ packages:
     peerDependencies:
       '@theme-tools/shared-utils': '>=1.0.13 <2'
 
-  '@theme-tools/ui@file:vendor/theme-tools/theme-tools-ui-1.0.66.tgz':
-    resolution: {integrity: sha512-KIx38mjhV+jRlKAL8uzPS6Qm5b7H61mpglvhY3FmsTUnDwZ7EbZ0GGYIzBgCWt2aix8jBj8B0c5XCNEpprjX4Q==, tarball: file:vendor/theme-tools/theme-tools-ui-1.0.66.tgz}
-    version: 1.0.66
+  '@theme-tools/ui@file:vendor/theme-tools/theme-tools-ui-1.0.67.tgz':
+    resolution: {integrity: sha512-84CPWzc/ykMHB9zPc5ep0uCUFLtO9NdWp3RJ39UoXD1DYUZEcMEL6yfGK1UG4JQGN2WRW7c31dEcDlKtRgA0wA==, tarball: file:vendor/theme-tools/theme-tools-ui-1.0.67.tgz}
+    version: 1.0.67
     peerDependencies:
       '@theme-tools/shared-utils': '>=1.0.13 <2'
       '@theme-tools/themes': '>=1.0.3 <2'
@@ -2966,7 +2966,7 @@ snapshots:
       - '@types/node'
       - typescript
 
-  '@theme-tools/ui@file:vendor/theme-tools/theme-tools-ui-1.0.66.tgz(@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@3.25.76)':
+  '@theme-tools/ui@file:vendor/theme-tools/theme-tools-ui-1.0.67.tgz(@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@3.25.76)':
     dependencies:
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
