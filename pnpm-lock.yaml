@@ -45,8 +45,8 @@ importers:
         specifier: ^1.5.0
         version: 1.5.0(@types/react@19.3.0)(react@19.3.0)
       '@theme-tools/ui':
-        specifier: file:../../vendor/theme-tools/theme-tools-ui-1.0.70.tgz
-        version: file:vendor/theme-tools/theme-tools-ui-1.0.70.tgz(@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@3.25.76)
+        specifier: file:../../vendor/theme-tools/theme-tools-ui-1.0.73.tgz
+        version: file:vendor/theme-tools/theme-tools-ui-1.0.73.tgz(@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@3.25.76)
       react:
         specifier: ^19.0.0
         version: 19.3.0
@@ -1164,8 +1164,8 @@ packages:
     peerDependencies:
       '@theme-tools/shared-utils': '>=1.0.13 <2'
 
-  '@theme-tools/ui@file:vendor/theme-tools/theme-tools-ui-1.0.70.tgz':
-    resolution: {integrity: sha512-yMFpU28yBlZVW7enJogbZ4X1hwlEDWdazHJlmxXCU3QnUt3AZ6yzV2EGQVFgAS0URaDOvPaQXCXVaTQBDntiLg==, tarball: file:vendor/theme-tools/theme-tools-ui-1.0.70.tgz}
+  '@theme-tools/ui@file:vendor/theme-tools/theme-tools-ui-1.0.73.tgz':
+    resolution: {integrity: sha512-1Bq9cx22fcpXPZu9AgA6YCgTPTtdLPbV0CcBkd3OsT/rXtsJkmYwxkYmMMI5JYXwqDux+SUEP+6XyvRT4PGd6Q==, tarball: file:vendor/theme-tools/theme-tools-ui-1.0.73.tgz}
     version: 1.0.70
     peerDependencies:
       '@theme-tools/shared-utils': '>=1.0.13 <2'
@@ -2966,7 +2966,7 @@ snapshots:
       - '@types/node'
       - typescript
 
-  '@theme-tools/ui@file:vendor/theme-tools/theme-tools-ui-1.0.70.tgz(@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@3.25.76)':
+  '@theme-tools/ui@file:vendor/theme-tools/theme-tools-ui-1.0.73.tgz(@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@3.25.76)':
     dependencies:
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
