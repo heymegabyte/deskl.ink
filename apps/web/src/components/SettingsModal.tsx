@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { OverlayDialog, OverlayManager } from '@theme-tools/ui/platform-shell';
+import { SettingsSurface } from '@theme-tools/ui/primitives';
 import {
   DISTROS,
   DISTRO_IDS,
@@ -9,6 +10,11 @@ import {
 } from '@deskl/shared';
 import { readDefaults, writeDefaults, type ComputerDefaults } from '../lib/defaults.js';
 import { readReduceMotion, writeReduceMotion, applyReduceMotion } from '../lib/prefs.js';
+import {
+  readSessionPreferences,
+  writeSessionPreferences,
+  type SessionPreferences,
+} from '../lib/session-prefs.js';
 import { DistroLogo } from './DistroLogo.js';
 import type { SessionState } from '../lib/api.js';
 
@@ -57,6 +63,9 @@ export function SettingsModal({ user, onClose }: SettingsModalProps) {
   // Live mirror of the "Reduce motion" override — seeded from localStorage, written back + applied to
   // <html> on every toggle so motion changes immediately (no "Save"; the attribute is the effect).
   const [reduceMotion, setReduceMotion] = useState<boolean>(() => readReduceMotion());
+  const [sessionPreferences, setSessionPreferences] = useState<SessionPreferences>(() =>
+    readSessionPreferences()
+  );
   /** Apply + persist a changed default (distro or size) atomically. */
   const choose = (patch: Partial<ComputerDefaults>) => {
     setDefaults((prev) => {
@@ -73,6 +82,14 @@ export function SettingsModal({ user, onClose }: SettingsModalProps) {
       const next = !prev;
       writeReduceMotion(next); // localStorage['desklink:reduce-motion']
       applyReduceMotion(next); // <html data-reduce-motion> → additive CSS rule fires now
+      return next;
+    });
+  };
+
+  const toggleSessionPreference = (key: keyof SessionPreferences) => {
+    setSessionPreferences((previous) => {
+      const next = { ...previous, [key]: !previous[key] };
+      writeSessionPreferences(next);
       return next;
     });
   };
@@ -134,7 +151,7 @@ export function SettingsModal({ user, onClose }: SettingsModalProps) {
         </div>
 
         {/* Scroll body (mobile-safe: the dialog is height-capped; this region scrolls) */}
-        <div className="flex-1 overflow-y-auto px-7 py-6">
+        <SettingsSurface className="flex-1 overflow-y-auto px-7 py-6">
           {/* ───────────── Account (read-only) ───────────── */}
           <section aria-labelledby="settings-account-label">
             <h3
@@ -153,10 +170,7 @@ export function SettingsModal({ user, onClose }: SettingsModalProps) {
                 </>
               )}
               <dt className="text-[var(--color-muted)]">Email</dt>
-              <dd
-                className="truncate text-right font-600 text-white"
-                title={email || undefined}
-              >
+              <dd className="truncate text-right font-600 text-white" title={email || undefined}>
                 {email || 'Signed in'}
               </dd>
               {providerLabel && (
@@ -183,7 +197,11 @@ export function SettingsModal({ user, onClose }: SettingsModalProps) {
 
             {/* Default distro */}
             <p className="mb-2 text-xs font-600 text-[var(--color-white)]/80">Linux</p>
-            <div className="grid grid-cols-3 gap-2.5" role="group" aria-label="Default Linux distribution">
+            <div
+              className="grid grid-cols-3 gap-2.5"
+              role="group"
+              aria-label="Default Linux distribution"
+            >
               {DISTRO_IDS.map((id) => {
                 const d = DISTROS[id];
                 const active = defaults.distro === id;
@@ -246,6 +264,43 @@ export function SettingsModal({ user, onClose }: SettingsModalProps) {
             </div>
           </section>
 
+          <section aria-labelledby="settings-session-label" className="mt-7">
+            <h3
+              id="settings-session-label"
+              className="mb-1 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-[var(--color-muted)]"
+            >
+              Computer sessions
+            </h3>
+            <p className="mb-3 text-xs leading-relaxed text-[var(--color-muted)]">
+              deskl.ink applies these automatically. Connection security and streaming details stay
+              managed for you.
+            </p>
+            <div className="overflow-hidden rounded-xl border border-[var(--color-border)] bg-white/[0.02]">
+              <SessionPreferenceRow
+                label="Shared clipboard"
+                description="Copy and paste between this browser and your computer."
+                checked={sessionPreferences.clipboard}
+                testId={desktopTestIds.settingsClipboard}
+                onToggle={() => toggleSessionPreference('clipboard')}
+              />
+              <SessionPreferenceRow
+                label="Fit display automatically"
+                description="Match the remote desktop to the available browser space."
+                checked={sessionPreferences.fitDisplay}
+                testId={desktopTestIds.settingsFitDisplay}
+                onToggle={() => toggleSessionPreference('fitDisplay')}
+              />
+              <SessionPreferenceRow
+                label="Reconnect automatically"
+                description="Recover from sleep and brief network interruptions."
+                checked={sessionPreferences.reconnect}
+                testId={desktopTestIds.settingsReconnect}
+                onToggle={() => toggleSessionPreference('reconnect')}
+                last
+              />
+            </div>
+          </section>
+
           {/* ───────────── Appearance (functional) ───────────── */}
           <section aria-labelledby="settings-appearance-label" className="mt-7">
             <h3
@@ -293,7 +348,7 @@ export function SettingsModal({ user, onClose }: SettingsModalProps) {
               </button>
             </div>
           </section>
-        </div>
+        </SettingsSurface>
 
         {/* Footer */}
         <div className="flex items-center justify-end gap-3 border-t border-[var(--color-border)] px-7 py-4">
@@ -308,5 +363,57 @@ export function SettingsModal({ user, onClose }: SettingsModalProps) {
         </div>
       </OverlayDialog>
     </OverlayManager>
+  );
+}
+
+function SessionPreferenceRow({
+  label,
+  description,
+  checked,
+  testId,
+  onToggle,
+  last = false,
+}: {
+  label: string;
+  description: string;
+  checked: boolean;
+  testId: string;
+  onToggle: () => void;
+  last?: boolean;
+}) {
+  const id = `${testId}-label`;
+  return (
+    <div
+      className={`flex items-center justify-between gap-4 px-4 py-3.5 ${last ? '' : 'border-b border-[var(--color-border)]'}`}
+    >
+      <div className="min-w-0">
+        <p id={id} className="text-sm font-600 text-white">
+          {label}
+        </p>
+        <p className="mt-0.5 text-xs leading-relaxed text-[var(--color-muted)]">{description}</p>
+      </div>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        aria-labelledby={id}
+        data-testid={testId}
+        onClick={onToggle}
+        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-cyan)] ${
+          checked
+            ? 'border-[var(--color-cyan)] bg-[var(--color-cyan)]/25'
+            : 'border-[var(--color-border)] bg-white/5'
+        }`}
+      >
+        <span
+          aria-hidden="true"
+          className={`inline-block h-4 w-4 rounded-full transition-transform ${
+            checked
+              ? 'translate-x-6 bg-[var(--color-cyan)]'
+              : 'translate-x-1 bg-[var(--color-muted)]'
+          }`}
+        />
+      </button>
+    </div>
   );
 }
