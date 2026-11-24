@@ -2,7 +2,7 @@ import { Suspense, lazy } from 'react';
 import { DESKTOP_SIZES } from '@deskl/shared';
 import { AuthPanel } from './AuthPanel.js';
 import { Wordmark } from './Logo.js';
-import { Badge } from '@theme-tools/ui/primitives';
+import { Badge } from '@theme-tools/ui/badge';
 
 // Lazy-load the WebGL/canvas hero so it stays out of the main bundle.
 const HeroCanvas = lazy(() => import('./HeroCanvas.js'));

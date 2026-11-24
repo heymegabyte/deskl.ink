@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { OverlayDialog, OverlayManager } from '@theme-tools/ui/platform-shell';
-import { SettingsSurface } from '@theme-tools/ui/primitives';
+import { SettingsSurface } from '@theme-tools/ui/settings';
 import {
   DISTROS,
   DISTRO_IDS,

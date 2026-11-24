@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { api } from '../lib/api.js';
-import { Button, Input } from '@theme-tools/ui/primitives';
+import { Button } from '@theme-tools/ui/button';
+import { Input } from '@theme-tools/ui/input';
 
 function GithubGlyph() {
   return (

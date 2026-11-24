@@ -15,7 +15,7 @@
   "dependencies": {
     "@deskl/shared": "workspace:*",
     "@radix-ui/react-slot": "^1.5.0",
-    "@theme-tools/ui": "file:../../vendor/theme-tools/theme-tools-ui-1.0.73.tgz",
+    "@theme-tools/ui": "file:../../vendor/theme-tools/theme-tools-ui-1.0.75.tgz",
     "@theme.tools/seo-geo": "file:../../vendor/theme-tools/theme.tools-seo-geo-1.0.3.tgz",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
