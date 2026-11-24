@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
+import { Input } from '@theme-tools/ui/input';
+import { OverlayDialog, OverlayManager } from '@theme-tools/ui/platform-shell';
 import { api } from '../lib/api.js';
-import { useFocusTrap } from '../lib/useFocusTrap.js';
 import { DISTROS, desktopTestIds, type DesktopResource } from '../../../../packages/shared/src/desktop-api';
 import { DistroLogo } from './DistroLogo.js';
 
@@ -44,11 +45,6 @@ export function CommandPalette({
   const [desktops, setDesktops] = useState<DesktopResource[]>([]);
   const [highlight, setHighlight] = useState(0);
   const listRef = useRef<HTMLUListElement>(null);
-  // Modal focus management: contain Tab within the palette + restore focus to the opener on close.
-  // (The input's autoFocus keeps initial focus; this adds containment + restore.)
-  const dialogRef = useRef<HTMLDivElement>(null);
-  useFocusTrap(dialogRef, open);
-
   // Each time the palette opens: reset, and refresh the computer list (owner-scoped via the cookie).
   useEffect(() => {
     if (!open) return;
@@ -158,24 +154,24 @@ export function CommandPalette({
   const activeId = filtered[highlight] ? `cmd-opt-${highlight}` : undefined;
 
   return (
-    <div
-      className="fixed inset-0 z-[90] flex items-start justify-center p-4 pt-[12vh]"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Command palette"
-    >
-      <button
-        type="button"
-        aria-label="Close command palette"
-        onClick={onClose}
-        className="absolute inset-0 cursor-default bg-[var(--color-black)]/70 backdrop-blur-sm"
-      />
-
-      <div
-        ref={dialogRef}
-        data-testid={desktopTestIds.commandPalette}
+    <OverlayManager>
+      <OverlayDialog
+        id="deskl-command-palette"
+        open={open}
+        title="Command palette"
+        hideTitle
+        ariaLabel="Command palette"
+        onClose={onClose}
+        initialFocusSelector="[data-testid='command-input']"
+        backdropClassName="fixed inset-0 z-[90] flex items-start justify-center bg-[var(--color-black)]/70 p-4 pt-[12vh] backdrop-blur-sm"
         className="ds-glass relative w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--color-border)] shadow-[0_0_70px_rgba(0,229,255,0.14)] [animation:ds-pop_160ms_var(--ease-expressive)]"
-        style={{ animationName: 'ds-pop' }}
+        panelProps={{
+          'data-testid': desktopTestIds.commandPalette,
+          style: { animationName: 'ds-pop' },
+        }}
+      >
+      <div
+        data-testid={desktopTestIds.commandPalette}
       >
         <div className="flex items-center gap-2.5 border-b border-[var(--color-border)] px-4">
           <svg
@@ -193,10 +189,11 @@ export function CommandPalette({
             <circle cx="11" cy="11" r="7" />
             <path d="m21 21-4.3-4.3" />
           </svg>
-          <input
+          <Input
+            unstyled
             data-testid={desktopTestIds.commandInput}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e: ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)}
             onKeyDown={onKeyDown}
             placeholder="Search computers and actions…"
             aria-label="Search commands"
@@ -252,7 +249,8 @@ export function CommandPalette({
           )}
         </ul>
       </div>
-    </div>
+      </OverlayDialog>
+    </OverlayManager>
   );
 }
 
