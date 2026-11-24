@@ -1,39 +1,32 @@
-import { Component, type ErrorInfo, type ReactNode } from 'react';
+import {
+  Button,
+  ErrorBoundary as ThemeToolsErrorBoundary,
+  type ErrorBoundaryFallbackContext,
+} from '@theme-tools/ui/primitives';
+import type { ErrorInfo, ReactNode } from 'react';
 
 interface Props {
   children: ReactNode;
 }
-interface State {
-  error: Error | null;
-}
-
 /**
  * Top-level error boundary — catches render/lifecycle errors anywhere in the tree and shows a
  * branded fallback instead of React's blank white screen. Recovery is a full reload (safest: the
  * app's state machine + signed session rehydrate cleanly). Emits one structured client log that the
  * @sentry/cloudflare baseline will pick up once its DSN lands (mirrors the Worker's log shape, D14).
  */
-export class ErrorBoundary extends Component<Props, State> {
-  override state: State = { error: null };
-
-  static getDerivedStateFromError(error: Error): State {
-    return { error };
-  }
-
-  override componentDidCatch(error: Error, info: ErrorInfo): void {
+export function ErrorBoundary({ children }: Props) {
+  const reportError = (error: Error, info: ErrorInfo) => {
     console.error(
       JSON.stringify({
         level: 'error',
         msg: 'ui_crash',
         error: String(error),
         componentStack: info.componentStack,
-      })
+      }),
     );
-  }
+  };
 
-  override render(): ReactNode {
-    if (!this.state.error) return this.props.children;
-    return (
+  const renderFallback = ({ reload }: ErrorBoundaryFallbackContext) => (
       <div
         data-testid="error-boundary"
         role="alert"
@@ -60,17 +53,23 @@ export class ErrorBoundary extends Component<Props, State> {
             The deskl.ink interface hit an unexpected error. Your computers are safe — reloading will
             reconnect you right where you left off.
           </p>
-          <button
-            type="button"
-            onClick={() => window.location.reload()}
+          <Button
+            onClick={reload}
+            unstyled
+            ripple
             className="mt-7 rounded-lg bg-[var(--color-cyan)] px-5 py-2.5 text-sm font-700 text-[var(--color-black)] shadow-[0_0_24px_rgba(0,229,255,0.25)] transition-transform duration-150 ease-[var(--ease-expressive)] hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-cyan)]"
           >
             Reload deskl.ink
-          </button>
+          </Button>
         </div>
       </div>
-    );
-  }
+  );
+
+  return (
+    <ThemeToolsErrorBoundary fallback={renderFallback} onError={reportError}>
+      {children}
+    </ThemeToolsErrorBoundary>
+  );
 }
 
 /**
