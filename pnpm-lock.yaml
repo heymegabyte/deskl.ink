@@ -47,6 +47,9 @@ importers:
       '@theme-tools/ui':
         specifier: file:../../vendor/theme-tools/theme-tools-ui-1.0.73.tgz
         version: file:vendor/theme-tools/theme-tools-ui-1.0.73.tgz(@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod@3.25.76)
+      '@theme.tools/seo-geo':
+        specifier: file:../../vendor/theme-tools/theme.tools-seo-geo-1.0.3.tgz
+        version: file:vendor/theme-tools/theme.tools-seo-geo-1.0.3.tgz(@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz)
       react:
         specifier: ^19.0.0
         version: 19.3.0
@@ -1189,6 +1192,15 @@ packages:
       dompurify:
         optional: true
       lucide-react:
+        optional: true
+
+  '@theme.tools/seo-geo@file:vendor/theme-tools/theme.tools-seo-geo-1.0.3.tgz':
+    resolution: {integrity: sha512-aue0cFuSDTSo6hqS2IETGeVyOiVa0+KOl1i8/dz6dPJV40bvB1+zl5cPFafU9h/H+UsrtwqcCu3WS05I4JaWfQ==, tarball: file:vendor/theme-tools/theme.tools-seo-geo-1.0.3.tgz}
+    version: 1.0.3
+    peerDependencies:
+      '@theme-tools/shared-utils': '>=1.0.13 <2'
+    peerDependenciesMeta:
+      '@theme-tools/shared-utils':
         optional: true
 
   '@types/babel__core@7.20.5':
@@ -2971,6 +2983,10 @@ snapshots:
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
       zod: 3.25.76
+    optionalDependencies:
+      '@theme-tools/shared-utils': file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz
+
+  '@theme.tools/seo-geo@file:vendor/theme-tools/theme.tools-seo-geo-1.0.3.tgz(@theme-tools/shared-utils@file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz)':
     optionalDependencies:
       '@theme-tools/shared-utils': file:vendor/theme-tools/theme-tools-shared-utils-1.0.18.tgz
 

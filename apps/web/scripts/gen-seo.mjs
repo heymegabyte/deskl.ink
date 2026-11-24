@@ -1,12 +1,12 @@
 // Generate the AI-discovery corpus (llms-full.txt) for deskl.ink by CONSUMING the
-// @theme.tools/seo-geo engine (vendored, zero workspace deps — see ../vendor/theme-tools-seo-geo).
+// canonical standalone-safe @theme.tools/seo-geo package.
 //
 // `buildLlmsDiscoveryCorpus` emits the structured llms.txt / llms-full.txt spec. The existing
 // hand-written public/llms.txt is kept as the canonical short index; this adds the long-form
 // public/llms-full.txt (full markdown bodies) it points at. Vite copies public/ into dist/ verbatim.
 //
 // Run: node scripts/gen-seo.mjs   (prebuild hook — deterministic, no network/AI/secrets)
-import { buildLlmsDiscoveryCorpus } from '../vendor/theme-tools-seo-geo/builders.js';
+import { buildLlmsDiscoveryCorpus } from '@theme.tools/seo-geo/builders';
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
