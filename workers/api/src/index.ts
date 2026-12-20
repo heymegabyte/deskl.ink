@@ -11,6 +11,7 @@ import { cors } from 'hono/cors';
 import { requestLogger, type AppContext } from './observability.js';
 import desktops from './routes/desktops.js';
 import mcp from './routes/mcp.js';
+import { publicMcp } from './routes/public-mcp.js';
 import auth from './routes/auth.js';
 import billing from './routes/billing.js';
 
@@ -140,6 +141,13 @@ app.route('/api/v1/desktops', desktops);
 // human↔AI control handoff, all on the per-desktop coordinator DO. Same base; `POST /:id/mcp`
 // doesn't collide with any desktops route. Returns 404 while AGENT_CONTROL_PLANE !== '1'.
 app.route('/api/v1/desktops', mcp);
+
+// Public, unauthenticated estate MCP server (@theme.tools/mcp-worker scaffold): serves
+// `POST /mcp` + `GET /.well-known/mcp.json` with read-first deskl.ink domain tools (product
+// info + the Linux distro/size catalog + a cost estimate). Distinct from the per-desktop agent
+// control plane above. NOTE: these two paths are also added to wrangler `assets.run_worker_first`
+// so the Worker — not the SPA asset layer — handles them.
+app.route('/', publicMcp);
 
 /** JSON 404 for every unmatched route — never an HTML body. */
 app.notFound((c) =>

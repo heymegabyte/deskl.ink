@@ -35,7 +35,10 @@ SES_REGION = "us-east-1"
 directory = "../../apps/web/dist"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
-run_worker_first = ["/api/*"]
+# /api/* = the control-plane API. /mcp + /.well-known/mcp.json = the public MCP server
+# (@theme.tools/mcp-worker, mounted at the Worker root in src/index.ts). These MUST run the
+# Worker first; otherwise the SPA asset layer serves index.html for GET and 405s POST /mcp.
+run_worker_first = ["/api/*", "/mcp", "/.well-known/mcp.json"]
 
 # ---------------------------------------------------------------------------
 # Desktop control-plane: Containers + Durable Objects (Milestone 1 live).
